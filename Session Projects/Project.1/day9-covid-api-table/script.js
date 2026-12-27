@@ -40,7 +40,7 @@ function getData() {
     .then(function(result) {
 
 // Agar API request fail hui toh function stop karne ke liye
-        if (result === null) {
+        if (result == null) {
             return;
         }
 
