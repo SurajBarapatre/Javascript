@@ -1,0 +1,45 @@
+
+*{
+    margin:0px;
+    padding:0px;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+table {
+    background-color: white;
+    min-width: 750px;
+}
+
+th {
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+}
+
+tbody tr:hover > * {
+    background-color: #cb9dca;
+}
+
+#search {
+    padding: 10px;
+}
+
+@media screen and (max-width: 576px) {
+
+    h1 {
+        font-size: 23px;
+    }
+
+}
