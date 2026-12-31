@@ -84,17 +84,6 @@ body {
 .navbar nav {
     justify-content: center;
 }
-.nav-toggle {
-    display: none;
-    width: 42px;
-    height: 42px;
-    border: 1px solid #dddddd;
-    border-radius: 6px;
-    background: #ffffff;
-    color: #292929;
-    font-size: 18px;
-    cursor: pointer;
-}
 .logo {
     font-size: 27px;
     font-weight: bold;
@@ -157,6 +146,12 @@ nav a:hover,
     padding: 65px 0;
     text-align: center;
 }
+.banner > .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
 .banner::before {
     background-image: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600");
 }
@@ -177,11 +172,14 @@ nav a:hover,
 }
 .banner h1 {
     font-size: 42px;
-    margin: 10px 0;
+    line-height: 1.2;
+    margin: 0;
 }
 .banner-text {
     color: #666666;
     font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
 }
 /* Main menu section */
 .menu {
@@ -195,14 +193,25 @@ nav a:hover,
     background: #ffffff;
 }
 .menu-heading {
-    margin-bottom: 30px;
+    margin-bottom: 24px;
+}
+.menu-heading > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 .small-heading {
     font-size: 12px;
+    line-height: 1.4;
 }
 .menu-heading h2 {
     font-size: 30px;
-    margin: 5px 0px;
+    line-height: 1.25;
+    margin: 6px 0 4px;
+}
+.menu-heading > div > p:last-child {
+    line-height: 1.5;
+    margin: 0;
 }
 .menu-heading p,
 .sorting-row p {
@@ -221,6 +230,7 @@ nav a:hover,
     border-radius: 8px;
     padding: 20px;
     background: #ffffff;
+    height: fit-content;
 }
 .filter-heading,
 .sorting-row,
@@ -237,6 +247,10 @@ nav a:hover,
 .filter-heading {
     border-bottom: 1px solid #eeeeee;
     padding-bottom: 15px;
+    gap: 12px;
+}
+.filter-heading h3 {
+    line-height: 1.3;
 }
 .filter-heading a {
     color: #dc8a19;
@@ -244,12 +258,13 @@ nav a:hover,
     text-decoration: none;
 }
 .filter-group {
-    padding: 20px 0px;
+    padding: 18px 0;
     border-bottom: 1px solid #eeeeee;
 }
 .filter-group h3 {
     font-size: 16px;
     margin-bottom: 12px;
+    line-height: 1.35;
 }
 .filter-group label {
     display: flex;
@@ -258,6 +273,7 @@ nav a:hover,
     margin-bottom: 10px;
     color: #555555;
     font-size: 14px;
+    line-height: 1.4;
     cursor: pointer;
 }
 /* Apply the site's orange accent color and pointer cursor to filter controls. */
@@ -340,6 +356,8 @@ nav a:hover,
     border-radius: 9px;
     overflow: hidden;
     background: #ffffff;
+    display: flex;
+    flex-direction: column;
     transition: 0.3s;
 }
 .food-card:hover {
@@ -384,20 +402,27 @@ nav a:hover,
 /* Product information */
 .food-info {
     padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 .food-info h3 {
     margin-bottom: 7px;
     font-size: 16px;
+    line-height: 1.35;
 }
 .food-info p {
-    min-height: 40px;
     color: #777777;
     font-size: 12px;
+    line-height: 1.5;
+    min-height: 36px;
+    margin-bottom: 8px;
 }
 .rating {
     margin: 10px 0px;
     color: #e99b28;
     font-size: 13px;
+    line-height: 1.4;
 }
 
 /* Style the review count separately from the main rating. */
@@ -410,6 +435,7 @@ nav a:hover,
 .card-bottom {
     border-top: 1px solid #eeeeee;
     padding-top: 12px;
+    margin-top: auto;
 }
 
 /* Make the product price prominent in dark text. */
@@ -457,15 +483,18 @@ nav a:hover,
     grid-template-columns: 2fr 1fr 1fr 1.5fr;
     gap: 35px;
     padding-bottom: 35px;
+    align-items: start;
 }
 .footer-box h3 {
     margin-bottom: 15px;
     font-size: 17px;
+    line-height: 1.35;
 }
 .footer-box p,
 .footer-box a:not(.logo) {
     color: #bbbbbb;
     font-size: 13px;
+    line-height: 1.6;
 }
 .footer-box p {
     margin-top: 12px;
@@ -473,6 +502,7 @@ nav a:hover,
 .footer-box a:not(.logo) {
     display: block;
     margin-bottom: 10px;
+    overflow-wrap: anywhere;
     text-decoration: none;
     transition: 0.3s;
 }
@@ -504,6 +534,9 @@ nav a:hover,
         grid-template-columns: 200px 1fr;
         gap: 20px;
     }
+    .sidebar {
+        padding: 18px;
+    }
     .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
@@ -515,37 +548,29 @@ nav a:hover,
         gap: 20px;
     }
 }
-/* Compact navigation */
+/* Compact navigation - links remain visible and wrap without JavaScript. */
 @media (max-width: 900px) {
     .navbar {
         min-height: 68px;
         flex-wrap: wrap;
-        padding: 12px 0;
-    }
-    .nav-toggle {
-        display: block;
-        margin-left: auto;
+        padding: 14px 0;
     }
     .navbar nav,
     .navbar .nav-right {
-        display: none;
         width: 100%;
-    }
-    .navbar.nav-open nav,
-    .navbar.nav-open .nav-right {
         display: flex;
     }
-    .navbar.nav-open nav {
+    .navbar nav {
         flex-direction: column;
         align-items: stretch;
         gap: 0;
         padding-top: 8px;
         border-top: 1px solid #eeeeee;
     }
-    .navbar.nav-open nav a {
+    .navbar nav a {
         padding: 10px 4px;
     }
-    .navbar.nav-open .nav-right {
+    .navbar .nav-right {
         justify-content: flex-start;
         flex-wrap: wrap;
         gap: 10px;
@@ -587,6 +612,7 @@ nav a:hover,
     }
     .sidebar {
         width: 100%;
+        padding: 18px;
     }
     .sorting-row,
     .sort-box {
@@ -619,6 +645,8 @@ nav a:hover,
     .banner h1 {
         font-size: 26px;
     }
+}
+@media (max-width: 520px) {
     .footer-content {
         grid-template-columns: 1fr;
     }
